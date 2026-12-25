@@ -7409,11 +7409,23 @@ function closeExportMenu() {
   exportBtn?.setAttribute("aria-expanded", "false");
 }
 
+// The full window's rail scrolls, which clips a menu sticking out past its
+// edge, so there the menu is fixed to the screen beside the button.
+function placeExportMenu() {
+  if (!WINDOW_MODE || !exportMenu || exportMenu.classList.contains("hidden")) return;
+  const b = exportBtn.getBoundingClientRect();
+  exportMenu.style.top = `${Math.round(b.top)}px`;
+  exportMenu.style.left = `${Math.round(b.right + 8)}px`;
+}
+
 if (exportBtn && exportMenu) {
   exportBtn.addEventListener("click", () => {
     const open = exportMenu.classList.toggle("hidden");
     exportBtn.setAttribute("aria-expanded", String(!open));
+    placeExportMenu();
   });
+  window.addEventListener("resize", placeExportMenu);
+  exportBtn.closest(".topbar")?.addEventListener("scroll", placeExportMenu);
   document.getElementById("export-config-report")?.addEventListener("click", () => {
     if (!state.sessionId) { reportError("Connect to a Vault first."); return; }
     runConfigReport();

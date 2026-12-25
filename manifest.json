@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Dweller",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The Quickest Way to Explore Your Veeva Vault. Not affiliated with Veeva Systems Inc.",
   "permissions": [
     "cookies",
